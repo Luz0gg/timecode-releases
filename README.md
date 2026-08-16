@@ -1,37 +1,38 @@
-# Timecode — versions publiées
+# Timecode — releases
 
-Ce dépôt ne contient que les versions publiées de **Timecode** : l'installeur
-Windows, l'exécutable seul, leurs signatures et leurs sommes de contrôle. Le
-code source est ailleurs et n'est pas public.
+This repository holds the published builds of **Timecode** and nothing else:
+the Windows installer, the bare executable, their signatures and their
+checksums. The source lives elsewhere and is not public.
 
-**[→ Télécharger la dernière version](../../releases/latest)**
+**[→ Download the latest version](../../releases/latest)**
 
-## Ce qu'il y a dans une version
+## What a release contains
 
-| Fichier | À quoi il sert |
+| File | What it is for |
 |---|---|
-| `Timecode_<version>_x64-setup.exe` | l'installeur, pour une première installation |
-| `Timecode_<version>_x64.exe` | l'exécutable seul, que l'application utilise pour se mettre à jour |
-| `*.sig` | la signature de chacun — l'application refuse toute mise à jour qu'elle ne reconnaît pas |
-| `SHA256SUMS.txt` | de quoi vérifier un téléchargement à la main |
-| `latest.json` | ce que l'application lit pour savoir si elle est en retard |
+| `Timecode_<version>_x64-setup.exe` | the installer, for a first install |
+| `Timecode_<version>_x64.exe` | the bare executable, which is what Timecode uses to update itself |
+| `*.sig` | a signature for each — Timecode installs nothing it cannot recognise |
+| `SHA256SUMS.txt` | enough to check a download by hand |
+| `latest.json` | what a running Timecode reads to find out whether it is behind |
 
-## Vérifier un téléchargement soi-même
+## Checking a download yourself
 
-Dans PowerShell :
+In PowerShell:
 
 ```
 Get-FileHash Timecode_<version>_x64-setup.exe
 ```
 
-La réponse doit correspondre à la ligne du fichier `SHA256SUMS.txt`.
+The answer should match the matching line in `SHA256SUMS.txt`.
 
-## Ce que Windows va dire
+## What Windows will say
 
-**« Windows a protégé votre PC »**, au premier lancement, pour tout le monde.
-Le binaire n'est pas signé par un certificat Authenticode — c'est dit ici plutôt
-que laissé découvrir au moment de décider s'il faut faire confiance. *Informations
-complémentaires* puis *Exécuter quand même*.
+**"Windows protected your PC"**, on the first launch, for everybody. The binary
+carries no Authenticode certificate — said here rather than left to be
+discovered at the moment somebody is deciding whether to trust it. *More info*,
+then *Run anyway*.
 
-L'application, elle, vérifie une **signature** avant d'installer la moindre mise
-à jour, et refuse tout fichier que la clé de ce dépôt n'a pas signé.
+Timecode itself is stricter than Windows about its own updates: it checks a
+signature before installing one, and refuses any file this repository's key did
+not sign.
